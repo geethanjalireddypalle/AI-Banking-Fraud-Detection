@@ -34,6 +34,10 @@ public class Account {
         return accountNumber;
     }
 
+    public String getAccountHolderName() {
+        return accountHolderName;
+    }
+
     public double getBalance() {
         return balance;
     }

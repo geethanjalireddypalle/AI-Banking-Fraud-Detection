@@ -1,3 +1,6 @@
 *.class
+out/
 java-backend/out/
+accounts.csv
+transaction-history.csv
 java-backend/transaction-history.csv

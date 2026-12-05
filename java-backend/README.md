@@ -1,32 +1,16 @@
-\# IntelliGuard
+# IntelliGuard
 
+IntelliGuard is a Java console demo of bank transfers, fraud checks, saved
+transaction history, and saved account balances. It uses sample accounts and
+does not connect to a real bank.
 
+## Requirements
 
-IntelliGuard is a Java console demonstration of basic banking transfers and
+- Java 8 or later
 
-transaction checks. It uses sample accounts and writes transaction history
+## Compile and run
 
-to a CSV file.
-
-
-
-\## Requirements
-
-
-
-\- Java 8 or later
-
-
-
-\## Compile
-
-
-
-Open Command Prompt in the `java-backend` folder and run:
-
-
+Run these commands from the repository root:
 
 ```cmd
-
-javac -d out src\\main\\java\\com\\intelliguard\\model\\Account.java src\\main\\java\\com\\intelliguard\\model\\Transaction.java src\\main\\java\\com\\intelliguard\\service\\TransactionService.java src\\main\\java\\com\\intelliguard\\service\\FraudDetectionService.java src\\main\\java\\com\\intelliguard\\IntelliGuardApplication.java
-
+javac -d java-backend\out java-backend\src\main\java\com\intelliguard\model\Account.java java-backend\src\main\java\com\intelliguard\model\Transaction.java java-backend\src\main\java\com\intelliguard\service\AccountStore.java java-backend\src\main\java\com\intelliguard\service\TransactionService.java java-backend\src\main\java\com\intelliguard\service\FraudDetectionService.java java-backend\src\main\java\com\intelliguard\IntelliGuardApplication.java

@@ -12,6 +12,7 @@ import java.util.Map;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -23,6 +24,33 @@ public class TransactionController {
 
     @GetMapping("/api/transactions")
     public List<Map<String, Object>> getTransactions() throws IOException {
+        return readTransactions();
+    }
+
+    @GetMapping("/api/transactions/{transactionId}")
+    public List<Map<String, Object>> getTransactionsById(
+            @PathVariable String transactionId) throws IOException {
+
+        List<Map<String, Object>> matches = new ArrayList<>();
+
+        for (Map<String, Object> transaction : readTransactions()) {
+            String savedId = (String) transaction.get("transactionId");
+
+            if (savedId.trim().equalsIgnoreCase(transactionId.trim())) {
+                matches.add(transaction);
+            }
+        }
+
+        if (matches.isEmpty()) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "No transaction found with ID: " + transactionId);
+        }
+
+        return matches;
+    }
+
+    private List<Map<String, Object>> readTransactions() throws IOException {
         if (!Files.exists(HISTORY_FILE)) {
             throw new ResponseStatusException(
                     HttpStatus.NOT_FOUND,

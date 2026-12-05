@@ -1,0 +1,3 @@
+*.class
+java-backend/out/
+java-backend/transaction-history.csv
